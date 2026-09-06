@@ -1,8 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Country } from '../../interfaces/country.interface';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DecimalPipe],
   selector: 'country-list',
   templateUrl: './list.html',
 })
-export class List {}
+export class List {
+  countries = input.required<Country[]>();
+}
